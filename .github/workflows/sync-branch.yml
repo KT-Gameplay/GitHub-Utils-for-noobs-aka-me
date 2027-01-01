@@ -14,7 +14,7 @@ jobs:
 
       - name: Push to destination repository
         run: |
-          cd funkin
+          cd Funkin
           git init
 
           git config user.name "github-actions[bot]"
