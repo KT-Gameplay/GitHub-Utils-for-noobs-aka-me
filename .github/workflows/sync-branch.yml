@@ -1,17 +1,7 @@
-
 name: Sync Branch From Another Repository
 
 on:
   workflow_dispatch:
-    inputs:
-      source_branch:
-        description: "Branch to clone from source repo"
-        required: true
-        default: "main"
-      destination_branch:
-        description: "Branch to upload into destination repo"
-        required: true
-        default: "main"
 
 jobs:
   sync:
@@ -19,21 +9,19 @@ jobs:
 
     steps:
       - name: Clone source repository
-        uses: actions/checkout@v4
-        with:
-          repository: KT-Gameplay/Funkin
-          ref: ${{ inputs.source_branch }}
-          token: ${{ secrets.REPO_TOKEN }}
-          path: source
+        run: |
+           git clone -b array-schema https://github.com/KT-Gameplay/Funkin
 
       - name: Push to destination repository
         run: |
-          cd source
+          cd funkin
+          git init
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git remote add destination \
-            https://x-access-token:${{ secrets.REPO_TOKEN }}@github.com/${{ github.repository }}.git
-
-          git push destination HEAD:refs/heads/${{ inputs.destination_branch }}
+          git lfs install
+          git add .
+          git commit -m"Clone"
+          git remote add origin https://github.com/KT-Gameplay/K-Slice-Engine.git
+          git push origin HEAD:test
