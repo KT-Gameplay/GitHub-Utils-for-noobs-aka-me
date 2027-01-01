@@ -10,15 +10,15 @@ jobs:
     steps:
       - name: Clone source repository
         run: |
-           git clone -b array-schema https://github.com/KT-Gameplay/Funkin
-           cd Funkin
-           git init
+          git clone -b array-schema https://github.com/KT-Gameplay/Funkin.git Funkin
+          cd Funkin
 
-           git config user.name "github-actions[bot]"
-           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-           git lfs install
-           git add .
-           git commit -m"Clone"
-           git remote add origin https://github.com/KT-Gameplay/K-Slice-Engine.git
-           git push origin HEAD:test
+          git lfs install
+          git lfs pull
+
+          git remote add target https://github.com/KT-Gameplay/K-Slice-Engine.git
+
+          git push target HEAD:test
